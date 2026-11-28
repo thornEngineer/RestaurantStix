@@ -1,0 +1,24 @@
+.orders_page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+}
+
+.orders_pagination_wrapper {
+  min-height: 66px;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.orders_pagination_skeleton {
+  width: 360px;
+  height: 48px;
+
+  border-radius: 10px;
+
+  background: var(--card-background);
+  opacity: 0.4;
+}

@@ -1,0 +1,134 @@
+.reservation_form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.reservation_form_inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.reservation_form_buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.reservation_form_cancel,
+.reservation_form_submit {
+  min-width: 160px;
+  height: 48px;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition),
+    opacity var(--transition);
+}
+
+.reservation_form_cancel {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+
+  border: 1px solid var(--card-border);
+}
+
+.reservation_form_cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.reservation_form_submit {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.reservation_form_submit:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 126, 20, 0.18);
+}
+
+.reservation_form_cancel:focus-visible,
+.reservation_form_submit:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.reservation_form_cancel:active,
+.reservation_form_submit:active {
+  transform: scale(0.97);
+}
+
+.reservation_form_cancel:disabled,
+.reservation_form_submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .reservation_form_inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation_form_buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .reservation_form_cancel,
+  .reservation_form_submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .reservation_form {
+    gap: 18px;
+  }
+
+  .reservation_form_inputs {
+    gap: 16px;
+  }
+
+  .reservation_form_buttons {
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .reservation_form_cancel,
+  .reservation_form_submit {
+    min-width: 0;
+    height: 46px;
+
+    font-size: 14px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reservation_form_cancel,
+  .reservation_form_submit {
+    transition: none;
+  }
+
+  .reservation_form_cancel:hover,
+  .reservation_form_submit:hover {
+    transform: none;
+  }
+}

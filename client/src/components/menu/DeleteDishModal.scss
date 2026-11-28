@@ -1,0 +1,165 @@
+.delete_dish_overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+
+  z-index: 3000;
+}
+
+.delete_dish_modal {
+  width: 100%;
+  max-width: 520px;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+
+  overflow: hidden;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  animation: modalOpen 0.3s ease;
+}
+
+.delete_dish_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 24px;
+
+  border-bottom: 1px solid var(--card-border);
+}
+
+.delete_dish_header h2 {
+  color: var(--text-primary);
+
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.delete_dish_close {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.delete_dish_close:hover {
+  background: rgba(255, 255, 255, 0.05);
+
+  color: var(--primary-hover);
+
+  transform: rotate(90deg);
+}
+
+.delete_dish_content {
+  padding: 42px 30px;
+
+  text-align: center;
+}
+
+.delete_dish_content p {
+  color: var(--text-secondary);
+
+  font-size: 16px;
+}
+
+.delete_dish_content h3 {
+  margin: 22px 0 18px;
+
+  color: #ff5b5b;
+
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.delete_dish_content span {
+  color: var(--text-secondary);
+
+  font-size: 16px;
+}
+
+.delete_dish_buttons {
+  display: flex;
+  justify-content: center;
+
+  gap: 16px;
+
+  padding: 0 30px 30px;
+}
+
+.delete_dish_cancel,
+.delete_dish_delete {
+  min-width: 170px;
+  height: 50px;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.delete_dish_cancel {
+  background: rgba(255, 255, 255, 0.06);
+
+  color: var(--text-primary);
+
+  border: 1px solid var(--card-border);
+}
+
+.delete_dish_delete {
+  background: #ff5252;
+
+  color: #fff;
+
+  box-shadow: 0 0 20px rgba(255, 82, 82, 0.35);
+}
+
+.delete_dish_cancel:hover,
+.delete_dish_delete:hover {
+  transform: translateY(-2px);
+}
+
+.delete_dish_cancel:active,
+.delete_dish_delete:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 576px) {
+  .delete_dish_buttons {
+    flex-direction: column;
+  }
+
+  .delete_dish_cancel,
+  .delete_dish_delete {
+    width: 100%;
+  }
+}

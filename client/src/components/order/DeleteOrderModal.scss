@@ -1,0 +1,189 @@
+.delete_order_overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+
+  z-index: 3000;
+
+  animation: modalOverlay 0.25s ease;
+}
+
+.delete_order_modal {
+  width: 100%;
+  max-width: 520px;
+
+  overflow: hidden;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  animation: modalOpen 0.3s ease;
+}
+
+.delete_order_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 24px;
+
+  border-bottom: 1px solid var(--card-border);
+}
+
+.delete_order_header h2 {
+  color: var(--text-primary);
+
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.delete_order_close {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.delete_order_close:hover {
+  background: rgba(255, 255, 255, 0.05);
+
+  color: var(--primary-hover);
+
+  transform: rotate(90deg);
+}
+
+.delete_order_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 42px 32px;
+}
+
+.delete_order_content p {
+  color: var(--text-secondary);
+
+  font-size: 18px;
+}
+
+.delete_order_content h3 {
+  color: #ff5252;
+
+  font-size: 46px;
+  font-weight: 700;
+}
+
+.delete_order_content span {
+  color: var(--text-secondary);
+
+  font-size: 16px;
+}
+
+.delete_order_buttons {
+  display: flex;
+  justify-content: center;
+
+  gap: 16px;
+
+  padding: 0 32px 32px;
+}
+
+.delete_order_cancel,
+.delete_order_delete {
+  min-width: 170px;
+  height: 50px;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.delete_order_cancel {
+  background: rgba(255, 255, 255, 0.06);
+
+  color: var(--text-primary);
+}
+
+.delete_order_delete {
+  background: #ff5252;
+
+  color: #fff;
+
+  box-shadow: 0 0 18px rgba(255, 82, 82, 0.35);
+}
+
+.delete_order_cancel:hover,
+.delete_order_delete:hover {
+  transform: translateY(-2px);
+}
+
+.delete_order_cancel:active,
+.delete_order_delete:active {
+  transform: scale(0.97);
+}
+
+@keyframes modalOverlay {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 576px) {
+  .delete_order_buttons {
+    flex-direction: column;
+  }
+
+  .delete_order_cancel,
+  .delete_order_delete {
+    width: 100%;
+  }
+}

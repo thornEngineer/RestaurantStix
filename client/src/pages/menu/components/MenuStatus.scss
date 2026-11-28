@@ -1,0 +1,36 @@
+.menu_card_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menu_card_status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.menu_card_status.AVAILABLE {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+}
+
+.menu_card_status.AVAILABLE::before {
+  background: #4ade80;
+}
+
+.menu_card_status.UNAVAILABLE {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.15);
+}
+
+.menu_card_status.UNAVAILABLE::before {
+  background: #f87171;
+}

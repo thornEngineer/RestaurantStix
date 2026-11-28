@@ -1,0 +1,80 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+
+  height: 100vh;
+
+  background: var(--background-color);
+}
+
+.dashboard_layout {
+  display: flex;
+  flex: 1;
+  position: relative;
+
+  overflow: hidden;
+  min-height: 0;
+}
+
+.dashboard_content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+  background: var(--background-color);
+  transition: var(--transition);
+  overflow-y: auto;
+}
+
+.dashboard__overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .dashboard_content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard_content {
+    padding: 14px;
+  }
+
+  .dashboard__overlay {
+    display: block;
+
+    position: fixed;
+
+    inset: var(--header-height) 0 0 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(2px);
+
+    animation: overlayFade 0.25s ease forwards;
+
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard_content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .dashboard_content {
+    padding: 10px;
+  }
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

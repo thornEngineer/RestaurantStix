@@ -1,0 +1,137 @@
+.profile_page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 32px;
+
+  padding: 32px;
+
+  animation: fadeIn 0.25s ease;
+}
+
+.profile_page_header {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.profile_page_header h1 {
+  font-size: 40px;
+  font-weight: 700;
+
+  color: var(--text-primary);
+}
+
+.profile_page_header p {
+  color: var(--text-secondary);
+
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.profile_page_card,
+.profile_page_information,
+.profile_page_account {
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+
+  padding: 28px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 1200px) {
+  .profile_page {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .profile_page {
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .profile_page_header h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile_page {
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .profile_page_header h1 {
+    font-size: 30px;
+  }
+
+  .profile_page_header p {
+    font-size: 15px;
+  }
+
+  .profile_page_card,
+  .profile_page_information,
+  .profile_page_account {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 576px) {
+  .profile_page {
+    padding: 16px;
+  }
+
+  .profile_page_header h1 {
+    font-size: 26px;
+  }
+
+  .profile_page_header p {
+    font-size: 14px;
+  }
+
+  .profile_page_card,
+  .profile_page_information,
+  .profile_page_account {
+    border-radius: 16px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  .profile_page {
+    gap: 18px;
+    padding: 12px;
+  }
+
+  .profile_page_header h1 {
+    font-size: 22px;
+  }
+
+  .profile_page_header p {
+    font-size: 13px;
+  }
+
+  .profile_page_card,
+  .profile_page_information,
+  .profile_page_account {
+    border-radius: 14px;
+    padding: 16px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your application preferences, notifications, security and appearance.",
+
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "themeDescription": "Choose your preferred application theme.",
+      "dark": "Dark",
+      "light": "Light",
+      "language": "Language",
+      "languageDescription": "Select the language used in the application.",
+      "english": "English",
+      "ukrainian": "Українська"
+    }
+  }
+}

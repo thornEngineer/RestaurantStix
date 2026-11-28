@@ -1,0 +1,58 @@
+.notification_item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding: 18px 20px;
+
+  border-bottom: 1px solid var(--card-border);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+.notification_item:last-child {
+  border-bottom: none;
+}
+
+.notification_item:hover {
+  background: rgba(255, 255, 255, 0.04);
+
+  transform: translateX(4px);
+}
+
+.notification_item_content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.notification_item_content h4 {
+  color: var(--text-primary);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.notification_item_content p {
+  color: var(--text-secondary);
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+.notification_item_time {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+
+  opacity: 0.8;
+}

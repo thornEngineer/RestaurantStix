@@ -1,0 +1,162 @@
+.two_factor_disable_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.two_factor_disable_modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 460px;
+
+  padding: 32px;
+
+  border: 1px solid #343b52;
+  border-radius: 18px;
+
+  background: #1b2338;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  color: #fff;
+}
+
+.two_factor_disable_close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+
+  border: 0;
+  background: transparent;
+
+  color: #9ca3af;
+  font-size: 28px;
+
+  cursor: pointer;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.two_factor_disable_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 14px;
+
+  background: #171b25;
+
+  font-size: 28px;
+}
+
+.two_factor_disable_modal h2 {
+  margin: 0 0 12px;
+
+  text-align: center;
+
+  font-size: 24px;
+}
+
+.two_factor_disable_modal p {
+  margin: 0 0 24px;
+
+  color: #9ca3af;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.two_factor_disable_modal label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-weight: 600;
+}
+
+.two_factor_disable_modal input {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+
+  border: 1px solid #4b5563;
+  border-radius: 10px;
+
+  outline: none;
+
+  background: #171b25;
+  color: #fff;
+
+  font-size: 24px;
+  letter-spacing: 8px;
+  text-align: center;
+
+  &:focus {
+    border-color: #6366f1;
+  }
+}
+
+.two_factor_disable_actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 24px;
+
+  button {
+    flex: 1;
+
+    min-height: 44px;
+
+    border: 0;
+    border-radius: 9px;
+
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:first-child {
+    background: #30384f;
+    color: #fff;
+  }
+
+  button:last-child {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  button:last-child:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 480px) {
+  .two_factor_disable_modal {
+    padding: 24px 18px;
+  }
+
+  .two_factor_disable_modal h2 {
+    font-size: 20px;
+  }
+
+  .two_factor_disable_actions {
+    flex-direction: column;
+  }
+}

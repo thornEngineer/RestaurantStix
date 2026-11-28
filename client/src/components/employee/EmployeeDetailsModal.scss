@@ -1,0 +1,198 @@
+.employee_details_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.employee_details_modal {
+  width: 100%;
+  max-width: 520px;
+
+  overflow: hidden;
+
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  animation: employeeDetailsModalOpen 0.2s ease;
+}
+
+.employee_details_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid var(--card-border);
+
+  h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
+
+.employee_details_close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  border-radius: 8px;
+
+  color: var(--text-secondary);
+
+  &:hover {
+    background: var(--card-background);
+    color: var(--text-primary);
+  }
+}
+
+.employee_details_body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 32px 24px 28px;
+}
+
+.employee_details_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 96px;
+  height: 96px;
+
+  margin-bottom: 16px;
+
+  overflow: hidden;
+
+  border: 3px solid var(--card-border);
+  border-radius: 50%;
+
+  background: var(--card-background);
+  color: var(--text-primary);
+
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.08);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.employee_details_body > h3 {
+  margin: 0 0 28px;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+  text-align: center;
+}
+
+.employee_details_info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  width: 100%;
+  gap: 14px;
+}
+
+.employee_details_info > div {
+  padding: 16px;
+
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+
+  background: var(--card-background);
+
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--primary-color);
+  }
+}
+
+.employee_details_info span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  color: var(--text-secondary);
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.employee_details_info p {
+  margin: 0;
+
+  overflow: hidden;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--text-primary);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes employeeDetailsModalOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .employee_details_overlay {
+    padding: 16px;
+  }
+
+  .employee_details_header {
+    padding: 18px 20px;
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .employee_details_body {
+    padding: 28px 20px 24px;
+  }
+
+  .employee_details_info {
+    grid-template-columns: 1fr;
+  }
+}

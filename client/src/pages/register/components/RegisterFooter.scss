@@ -1,0 +1,44 @@
+.register_footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 28px;
+}
+
+.register_footer_text {
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+.register_footer_link {
+  background: transparent;
+
+  color: var(--primary-hover);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+.register_footer_link:hover {
+  color: var(--primary-color);
+}
+
+@media (max-width: 430px) {
+  .register_footer {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .register_footer_text,
+  .register_footer_link {
+    font-size: 13px;
+  }
+}

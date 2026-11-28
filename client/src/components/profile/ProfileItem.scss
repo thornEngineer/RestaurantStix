@@ -1,0 +1,44 @@
+.profile_item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px 16px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--text-primary);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s,
+    color 0.25s,
+    padding-left 0.25s;
+}
+
+.profile_item:hover {
+  background: rgba(255, 255, 255, 0.05);
+
+  color: var(--primary-color);
+
+  padding-left: 22px;
+}
+
+.profile_item:active {
+  transform: scale(0.98);
+}
+
+.profile_item_icon {
+  font-size: 18px;
+}
+
+.profile_item_title {
+  font-size: 15px;
+  font-weight: 500;
+}

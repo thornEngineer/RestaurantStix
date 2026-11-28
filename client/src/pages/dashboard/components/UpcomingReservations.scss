@@ -1,0 +1,265 @@
+.upcoming_reservations {
+  margin-top: 32px;
+
+  padding: 24px;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+}
+
+.upcoming_reservations_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.upcoming_reservations_title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+
+  color: var(--text-primary);
+}
+
+.upcoming_reservations_button {
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--primary-color);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.upcoming_reservations_button:hover {
+  color: var(--primary-hover);
+
+  transform: translateX(3px);
+
+  text-decoration: underline;
+}
+
+.upcoming_reservations_list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.upcoming_reservations_item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px;
+
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.upcoming_reservations_item:hover {
+  background: rgba(255, 255, 255, 0.03);
+
+  border-color: var(--primary-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.upcoming_reservations_info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.upcoming_reservations_name {
+  overflow: hidden;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  color: var(--text-primary);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming_reservations_phone {
+  font-size: 13px;
+
+  color: var(--text-secondary);
+}
+
+.upcoming_reservations_details {
+  display: grid;
+
+  grid-template-columns:
+    80px
+    70px
+    100px
+    90px;
+
+  column-gap: 20px;
+
+  justify-items: end;
+  align-items: center;
+}
+
+.upcoming_reservations_details span {
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--text-secondary);
+
+  white-space: nowrap;
+}
+
+.upcoming_reservations_details span:first-child {
+  color: var(--text-primary);
+
+  font-weight: 600;
+}
+
+.upcoming_reservations_empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 140px;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .upcoming_reservations {
+    padding: 20px;
+  }
+
+  .upcoming_reservations_item {
+    padding: 18px;
+  }
+
+  .upcoming_reservations_details {
+    column-gap: 14px;
+
+    grid-template-columns:
+      75px
+      65px
+      90px
+      85px;
+  }
+}
+
+@media (max-width: 768px) {
+  .upcoming_reservations {
+    padding: 18px;
+  }
+
+  .upcoming_reservations_item {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+  }
+
+  .upcoming_reservations_details {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .upcoming_reservations {
+    padding: 16px;
+  }
+
+  .upcoming_reservations_header {
+    margin-bottom: 22px;
+  }
+
+  .upcoming_reservations_title {
+    font-size: 16px;
+  }
+
+  .upcoming_reservations_button {
+    font-size: 14px;
+  }
+
+  .upcoming_reservations_item {
+    padding: 16px;
+  }
+
+  .upcoming_reservations_details {
+    gap: 12px;
+  }
+
+  .upcoming_reservations_details span {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 430px) {
+  .upcoming_reservations {
+    padding: 14px;
+
+    border-radius: 14px;
+  }
+
+  .upcoming_reservations_item {
+    padding: 16px;
+
+    gap: 14px;
+  }
+
+  .upcoming_reservations_name {
+    font-size: 18px;
+  }
+
+  .upcoming_reservations_details {
+    flex-wrap: wrap;
+
+    justify-content: flex-start;
+
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .upcoming_reservations_details {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+}

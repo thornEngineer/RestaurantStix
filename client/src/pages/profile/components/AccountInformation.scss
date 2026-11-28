@@ -1,0 +1,185 @@
+.account_information {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+
+  padding: 28px;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.account_information_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding-bottom: 4px;
+}
+
+.account_information_header h2 {
+  color: var(--text-primary);
+
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.account_information_button {
+  padding: 12px 22px;
+
+  min-width: 90px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: var(--primary-color);
+
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.account_information_button:hover {
+  background: var(--primary-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 24px rgba(255, 120, 20, 0.35);
+}
+
+.account_information_button:active {
+  transform: scale(0.98);
+}
+
+.account_information_grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 22px;
+}
+
+.account_information_item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 18px;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+
+  cursor: default;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.account_information_item:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.account_information_item label {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 13px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.6px;
+}
+
+.account_information_item span {
+  color: var(--text-primary);
+
+  font-size: 18px;
+  font-weight: 700;
+
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .account_information {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .account_information {
+    gap: 24px;
+  }
+
+  .account_information_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account_information_header h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 576px) {
+  .account_information {
+    padding: 20px;
+  }
+
+  .account_information_header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .account_information_button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .account_information_header h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 430px) {
+  .account_information {
+    padding: 16px;
+
+    gap: 20px;
+  }
+
+  .account_information_item {
+    padding: 16px;
+
+    gap: 8px;
+  }
+
+  .account_information_item span {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,135 @@
+.register_input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.register_input_label {
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--text-primary);
+}
+
+.register_input_wrapper {
+  position: relative;
+}
+
+.register_input_field {
+  width: 100%;
+
+  padding: 14px 52px 14px 16px;
+
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+
+  background: rgba(255, 255, 255, 0.03);
+
+  color: var(--text-primary);
+
+  font-size: 15px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.register_input_field::placeholder {
+  color: var(--text-secondary);
+}
+
+.register_input_field:focus {
+  outline: none;
+
+  border-color: var(--primary-hover);
+
+  box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.register_input_toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 16px;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.register_input_toggle:hover {
+  color: var(--primary-hover);
+
+  transform: translateY(-50%) scale(1.1);
+}
+
+.register_input_toggle:focus {
+  outline: none;
+}
+
+.register_input_toggle:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.register_input_error {
+  display: block;
+  line-height: 1.4;
+  margin-top: 6px;
+
+  color: #f87171;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.register_input_field.error {
+  border-color: #f87171;
+}
+
+.register_input_field.error:focus {
+  border-color: #f87171;
+
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.12);
+}
+
+.register_input_field:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@media (max-width: 430px) {
+  .register_input {
+    gap: 8px;
+  }
+
+  .register_input_field {
+    padding: 13px 48px 13px 15px;
+    font-size: 14px;
+  }
+
+  .register_input_toggle {
+    right: 14px;
+    font-size: 16px;
+  }
+
+  .register_input_error {
+    font-size: 12px;
+  }
+}

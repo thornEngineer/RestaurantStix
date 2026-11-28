@@ -1,0 +1,105 @@
+.employee_form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.employee_form_inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+.employee_form_buttons {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 16px;
+
+  padding-top: 8px;
+}
+
+.employee_form_cancel,
+.employee_form_submit {
+  min-width: 160px;
+  height: 48px;
+
+  border: none;
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.employee_form_cancel {
+  background: rgba(255, 255, 255, 0.04);
+
+  color: var(--text-primary);
+
+  border: 1px solid var(--card-border);
+}
+
+.employee_form_cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+
+  transform: translateY(-2px);
+}
+
+.employee_form_submit {
+  background: var(--primary-color);
+
+  color: #fff;
+}
+
+.employee_form_submit:hover {
+  background: var(--primary-hover);
+
+  transform: translateY(-2px);
+}
+
+.employee_form_submit:active,
+.employee_form_cancel:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .employee_form_inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .employee_form_buttons {
+    flex-direction: column-reverse;
+  }
+
+  .employee_form_cancel,
+  .employee_form_submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .employee_form {
+    gap: 18px;
+  }
+
+  .employee_form_inputs {
+    gap: 16px;
+  }
+
+  .employee_form_buttons {
+    gap: 12px;
+  }
+
+  .employee_form_cancel,
+  .employee_form_submit {
+    height: 46px;
+
+    font-size: 14px;
+  }
+}

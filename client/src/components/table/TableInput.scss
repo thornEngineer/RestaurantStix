@@ -1,0 +1,60 @@
+.table_input_group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.table_input_label {
+  color: var(--text-primary);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table_input {
+  width: 100%;
+  height: 50px;
+
+  padding: 0 16px;
+
+  background: var(--background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+
+  color: var(--text-primary);
+
+  font-size: 15px;
+
+  transition: var(--transition);
+}
+
+.table_input::placeholder {
+  color: var(--text-secondary);
+}
+
+.table_input:focus {
+  border-color: var(--primary-color);
+
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.table_input.error {
+  border-color: #ef4444;
+}
+
+.table_input_error {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 576px) {
+  .table_input {
+    height: 48px;
+
+    font-size: 14px;
+  }
+}

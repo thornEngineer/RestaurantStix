@@ -1,0 +1,184 @@
+.category_card {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.category_card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--primary-hover);
+
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.category_card_icon {
+  position: relative;
+
+  width: 100%;
+  height: 185px;
+
+  overflow: hidden;
+
+  background: #111827;
+}
+
+.category_card_icon img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.35s ease;
+}
+
+.category_card:hover .category_card_icon img {
+  transform: scale(1.06);
+}
+
+.category_card_content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  padding: 14px 18px 12px;
+}
+
+.category_card_title {
+  margin: 0;
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  color: var(--text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.category_card:hover .category_card_title {
+  color: var(--primary-hover);
+}
+
+.category_card_count {
+  font-size: 14px;
+
+  color: var(--text-secondary);
+}
+
+.category_card_actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: auto;
+
+  padding: 4px 18px 18px;
+}
+
+.category_card_actions button {
+  flex: 1;
+
+  min-height: 42px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.category_card_edit {
+  background: rgba(79, 140, 255, 0.15);
+
+  color: var(--primary-hover);
+}
+
+.category_card_edit:hover {
+  background: rgba(79, 140, 255, 0.27);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(79, 140, 255, 0.15);
+}
+
+.category_card_delete {
+  background: rgba(248, 113, 113, 0.15);
+
+  color: #f87171;
+}
+
+.category_card_delete:hover {
+  background: rgba(248, 113, 113, 0.27);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(248, 113, 113, 0.15);
+}
+
+.category_card_actions button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .category_card_icon {
+    height: 170px;
+  }
+
+  .category_card_content {
+    padding: 14px 16px 12px;
+  }
+
+  .category_card_actions {
+    padding: 4px 16px 16px;
+  }
+}
+
+@media (max-width: 430px) {
+  .category_card_icon {
+    height: 165px;
+  }
+
+  .category_card_content {
+    padding: 14px 16px 12px;
+  }
+
+  .category_card_title {
+    font-size: 20px;
+  }
+
+  .category_card_count {
+    font-size: 14px;
+  }
+
+  .category_card_actions {
+    gap: 10px;
+
+    padding: 4px 16px 16px;
+  }
+
+  .category_card_actions button {
+    min-height: 44px;
+  }
+}

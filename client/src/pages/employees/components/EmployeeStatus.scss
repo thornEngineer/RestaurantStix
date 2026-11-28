@@ -1,0 +1,44 @@
+.employee_status {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.employee_status::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.employee_status.Active {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+}
+
+.employee_status.Inactive {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.15);
+}
+
+.employee_status.Vacation {
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.15);
+}

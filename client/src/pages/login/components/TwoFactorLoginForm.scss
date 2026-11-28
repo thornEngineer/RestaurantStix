@@ -1,0 +1,186 @@
+.two_factor_login_form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.two_factor_login_form_header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  .two_factor_login_form_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 16px;
+
+    border: 1px solid #30343d;
+    border-radius: 16px;
+
+    background: #191c22;
+
+    font-size: 28px;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+
+    color: #f4f5f7;
+
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  p {
+    max-width: 360px;
+
+    margin: 0;
+
+    color: #858c98;
+
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+.two_factor_login_form_field {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 8px;
+
+    color: #e4e7ec;
+
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    height: 58px;
+
+    padding: 0 48px 0 16px;
+
+    border: 1px solid #343945;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #191c22;
+    color: #ffffff;
+
+    font-size: 24px;
+    font-weight: 650;
+
+    letter-spacing: 0.45em;
+    text-align: center;
+
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+
+    &::placeholder {
+      color: #4f5560;
+      letter-spacing: 0.45em;
+    }
+
+    &:focus {
+      border-color: #626978;
+      background: #1d2027;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    position: absolute;
+
+    right: 14px;
+    bottom: 19px;
+
+    color: #6f7682;
+
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+.two_factor_login_form_button {
+  width: 100%;
+  height: 46px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #111318;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 480px) {
+  .two_factor_login_form_header {
+    .two_factor_login_form_icon {
+      width: 56px;
+      height: 56px;
+
+      font-size: 24px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .two_factor_login_form_field {
+    input {
+      height: 54px;
+
+      font-size: 21px;
+      letter-spacing: 0.35em;
+    }
+  }
+
+  .two_factor_login_form_button {
+    height: 48px;
+  }
+}

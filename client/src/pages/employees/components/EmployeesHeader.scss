@@ -1,0 +1,83 @@
+.employees_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.employees_header_info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.employees_header_title {
+  font-size: 30px;
+  font-weight: 700;
+
+  color: var(--text-primary);
+}
+
+.employees_header_description {
+  font-size: 15px;
+
+  color: var(--text-secondary);
+}
+
+.employees_header_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+
+  border-radius: var(--border-radius);
+
+  background: var(--primary-color);
+  color: var(--text-primary);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.employees_header_button svg {
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.employees_header_button:hover svg {
+  transform: translateY(-1px) scale(1.15);
+}
+
+.employees_header_button:hover {
+  background: var(--primary-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px
+    color-mix(in srgb, var(--primary-hover) 35%, transparent);
+}
+
+.employees_header_button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 576px) {
+  .employees_header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .employees_header_button {
+    width: 100%;
+  }
+}

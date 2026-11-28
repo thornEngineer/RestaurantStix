@@ -1,0 +1,261 @@
+.table_card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  background: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.table_card:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--primary-hover);
+
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.table_card_image {
+  position: relative;
+
+  width: 100%;
+  height: 210px;
+
+  overflow: hidden;
+
+  background: #111827;
+}
+
+.table_card_image_preview {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.3s ease;
+}
+
+.table_card:hover .table_card_image_preview {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.table_card_number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 42px;
+  height: 42px;
+
+  padding: 0 10px;
+
+  background: rgba(15, 23, 42, 0.88);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+
+  color: #fff;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  backdrop-filter: blur(8px);
+}
+
+.table_card_image_preview + .table_card_number {
+  position: absolute;
+
+  top: 12px;
+  left: 12px;
+
+  z-index: 2;
+}
+
+.table_card_image_placeholder {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(79, 140, 255, 0.08),
+      transparent 65%
+    ),
+    #111827;
+
+  color: var(--text-secondary);
+}
+
+.table_card_image_placeholder .table_card_number {
+  position: absolute;
+
+  top: 12px;
+  left: 12px;
+}
+
+.table_card_placeholder_icon {
+  font-size: 46px;
+
+  line-height: 1;
+
+  opacity: 0.8;
+
+  filter: grayscale(0.2);
+}
+
+.table_card_placeholder_text {
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.table_card_content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 18px 20px 16px;
+}
+
+.table_card_seats {
+  color: var(--text-primary);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.table_card_area {
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.table_card_footer {
+  display: flex;
+  align-items: center;
+
+  margin-top: 4px;
+}
+
+.table_card_actions {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: auto;
+
+  padding: 0 20px 20px;
+}
+
+.table_card_actions button {
+  flex: 1;
+
+  height: 42px;
+
+  border: 0;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.table_card_actions button:active {
+  transform: scale(0.97);
+}
+
+.table_card_edit {
+  background: rgba(79, 140, 255, 0.14);
+
+  color: var(--primary-hover);
+}
+
+.table_card_edit:hover {
+  background: rgba(79, 140, 255, 0.24);
+
+  transform: translateY(-2px);
+}
+
+.table_card_delete {
+  background: rgba(248, 113, 113, 0.14);
+
+  color: #f87171;
+}
+
+.table_card_delete:hover {
+  background: rgba(248, 113, 113, 0.24);
+
+  transform: translateY(-2px);
+}
+
+.table_card_edit:hover,
+.table_card_delete:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.table_card:hover .table_status {
+  transform: scale(1.02);
+}
+
+@media (max-width: 430px) {
+  .table_card_image {
+    height: 190px;
+  }
+
+  .table_card_content {
+    padding: 16px;
+  }
+
+  .table_card_actions {
+    padding: 0 16px 16px;
+  }
+
+  .table_card_actions button {
+    height: 40px;
+
+    font-size: 13px;
+  }
+
+  .table_card_number {
+    min-width: 38px;
+    height: 38px;
+
+    font-size: 16px;
+  }
+
+  .table_card_placeholder_icon {
+    font-size: 40px;
+  }
+}

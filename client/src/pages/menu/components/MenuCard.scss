@@ -1,0 +1,294 @@
+.menu_card {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.menu_card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--primary-hover);
+
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+.menu_card_image {
+  position: relative;
+
+  width: 100%;
+  height: 210px;
+
+  overflow: hidden;
+
+  background: #111827;
+}
+
+.menu_card_image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.3s ease;
+}
+
+.menu_card_image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.16));
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+.menu_card:hover .menu_card_image img {
+  transform: scale(1.06);
+  filter: brightness(1.05);
+}
+
+.menu_card:hover .menu_card_image::after {
+  opacity: 1;
+}
+
+.menu_card_content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 8px;
+
+  padding: 16px 18px 14px;
+}
+
+.menu_card_title {
+  margin: 0;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  color: var(--text-primary);
+
+  transition: color 0.25s ease;
+}
+
+.menu_card:hover .menu_card_title {
+  color: var(--primary-hover);
+}
+
+.menu_card_category {
+  font-size: 14px;
+  line-height: 1.4;
+
+  color: var(--text-secondary);
+}
+
+.menu_card_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 10px;
+}
+
+.menu_card_price {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+
+  letter-spacing: 0.2px;
+
+  color: var(--text-primary);
+}
+
+.menu_card_status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: fit-content;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.menu_card_status::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  box-shadow: 0 0 8px currentColor;
+}
+
+.menu_card_status.available {
+  color: #4ade80;
+
+  background: rgba(74, 222, 128, 0.14);
+}
+
+.menu_card_status.unavailable {
+  color: #f87171;
+
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.menu_card:hover .menu_card_status {
+  transform: translateY(-1px);
+}
+
+.menu_card_actions {
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: auto;
+
+  padding: 4px 18px 18px;
+}
+
+.menu_card_actions button {
+  flex: 1;
+
+  min-height: 44px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.menu_card_edit {
+  color: var(--primary-hover);
+
+  background: rgba(79, 140, 255, 0.15);
+}
+
+.menu_card_edit:hover {
+  background: rgba(79, 140, 255, 0.27);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(79, 140, 255, 0.14);
+}
+
+.menu_card_delete {
+  color: #f87171;
+
+  background: rgba(248, 113, 113, 0.15);
+}
+
+.menu_card_delete:hover {
+  background: rgba(248, 113, 113, 0.27);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(248, 113, 113, 0.14);
+}
+
+.menu_card_actions button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .menu_card_image {
+    height: 185px;
+  }
+
+  .menu_card_content {
+    padding: 15px 16px 13px;
+  }
+
+  .menu_card_actions {
+    padding: 4px 16px 16px;
+  }
+}
+
+@media (max-width: 430px) {
+  .menu_card_image {
+    height: 170px;
+  }
+
+  .menu_card_content {
+    gap: 7px;
+
+    padding: 14px 16px 12px;
+  }
+
+  .menu_card_title {
+    font-size: 18px;
+  }
+
+  .menu_card_price {
+    font-size: 18px;
+  }
+
+  .menu_card_status {
+    padding: 6px 10px;
+
+    font-size: 12px;
+  }
+
+  .menu_card_actions {
+    gap: 10px;
+
+    padding: 4px 16px 16px;
+  }
+
+  .menu_card_actions button {
+    min-height: 42px;
+
+    font-size: 13px;
+  }
+}

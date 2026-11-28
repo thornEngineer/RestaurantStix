@@ -1,0 +1,12 @@
+.menu_page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+}
+
+@media (max-width: 430px) {
+  .menu_page {
+    gap: 23px;
+  }
+}

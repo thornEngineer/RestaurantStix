@@ -1,0 +1,108 @@
+.reservation_actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.reservation_actions_button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+.reservation_actions_button svg {
+  font-size: 20px;
+}
+.reservation_actions_button:hover,
+.reservation_actions_button.active {
+  background: rgba(79, 140, 255, 0.18);
+  color: var(--primary-color);
+}
+.reservation_actions_button:active {
+  transform: scale(0.95);
+}
+.reservation_actions_menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: rgba(35, 44, 74, 0.95);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  transform-origin: top right;
+  z-index: 1000;
+  animation: reservationMenu 0.18s ease-out;
+}
+.reservation_actions_item {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.reservation_actions_item svg {
+  width: 16px;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+.reservation_actions_item.edit:hover {
+  background: rgba(79, 140, 255, 0.12);
+  color: var(--secondary-color);
+}
+.reservation_actions_item.danger:hover {
+  background: rgba(255, 91, 91, 0.12);
+  color: #ff5b5b;
+}
+.reservation_actions_item:active {
+  transform: scale(0.98);
+}
+@keyframes reservationMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (max-width: 576px) {
+  .reservation_actions_menu {
+    min-width: 200px;
+  }
+  .reservation_actions_item {
+    height: 44px;
+    font-size: 13px;
+  }
+}

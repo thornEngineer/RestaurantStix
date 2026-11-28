@@ -1,0 +1,146 @@
+.reservation_row {
+  display: grid;
+
+  grid-template-columns:
+    160px
+    1fr
+    110px
+    130px
+    90px
+    140px
+    58px;
+
+  align-items: center;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid var(--card-border);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.reservation_row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.reservation_row:last-child {
+  border-bottom: none;
+}
+
+.reservation_row > * {
+  min-width: 0;
+
+  white-space: nowrap;
+}
+
+.reservation_row_guest {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.reservation_row_guest h3 {
+  overflow: hidden;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+  text-overflow: ellipsis;
+}
+
+.reservation_row_guest span {
+  font-size: 14px;
+
+  color: var(--text-secondary);
+}
+
+.reservation_row > span {
+  overflow: hidden;
+
+  color: var(--text-secondary);
+
+  text-overflow: ellipsis;
+}
+
+.reservation_row_actions {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  justify-self: center;
+
+  border-radius: 10px;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.reservation_row_actions:hover {
+  background: rgba(255, 255, 255, 0.05);
+
+  color: var(--text-primary);
+
+  transform: scale(1.05);
+}
+
+.reservation_row:hover .reservation_status {
+  transform: scale(1.03);
+}
+
+.reservation_status {
+  transition: transform 0.25s ease;
+}
+
+@media (max-width: 900px) {
+  .reservation_row {
+    grid-template-columns:
+      150px
+      1fr
+      100px
+      120px
+      85px
+      120px
+      50px;
+
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reservation_row {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px 20px;
+
+    padding: 18px;
+  }
+
+  .reservation_row_guest {
+    grid-column: 1 / -1;
+  }
+
+  .reservation_row > span {
+    white-space: normal;
+  }
+
+  .reservation_row_actions {
+    justify-self: end;
+  }
+}

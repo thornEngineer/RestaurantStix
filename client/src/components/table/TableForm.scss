@@ -1,0 +1,121 @@
+.table_form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+}
+
+.table_form_fields {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px 24px;
+}
+
+.table_form_fields .table_image_field {
+  grid-column: 1 / -1;
+}
+
+.table_form_buttons {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  padding-top: 4px;
+}
+
+.table_form_cancel,
+.table_form_submit {
+  min-width: 150px;
+  height: 46px;
+
+  padding: 0 22px;
+
+  border: 0;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.table_form_cancel {
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid var(--card-border);
+
+  color: var(--text-primary);
+}
+
+.table_form_cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+
+  transform: translateY(-2px);
+}
+
+.table_form_submit {
+  background: var(--primary-color);
+
+  color: #fff;
+}
+
+.table_form_submit:hover {
+  background: var(--primary-color-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.table_form_cancel:active,
+.table_form_submit:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .table_form_fields {
+    grid-template-columns: 1fr;
+  }
+
+  .table_form_fields .table_image_field {
+    grid-column: auto;
+  }
+
+  .table_form_buttons {
+    flex-direction: column-reverse;
+  }
+
+  .table_form_cancel,
+  .table_form_submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .table_form {
+    gap: 20px;
+  }
+
+  .table_form_fields {
+    gap: 16px;
+  }
+
+  .table_form_buttons {
+    gap: 10px;
+  }
+
+  .table_form_cancel,
+  .table_form_submit {
+    height: 44px;
+
+    font-size: 14px;
+  }
+}

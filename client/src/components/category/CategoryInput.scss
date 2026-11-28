@@ -1,0 +1,63 @@
+.category_input_group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  width: 100%;
+}
+
+.category_input_label {
+  color: var(--text-primary);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.category_input {
+  width: 100%;
+  height: 50px;
+
+  padding: 0 16px;
+
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  color: var(--text-primary);
+
+  font-size: 15px;
+
+  transition: var(--transition);
+}
+
+.category_input::placeholder {
+  color: var(--text-secondary);
+}
+
+.category_input:focus {
+  outline: none;
+
+  border-color: var(--primary-color);
+
+  box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.12);
+}
+
+.category_input.error {
+  border-color: #ff5b5b;
+}
+
+.category_input_error {
+  color: #ff5b5b;
+
+  font-size: 13px;
+}
+
+@media (max-width: 576px) {
+  .category_input {
+    height: 46px;
+
+    font-size: 14px;
+  }
+}

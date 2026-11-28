@@ -1,0 +1,12 @@
+.tables_page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+}
+
+@media (max-width: 576px) {
+  .tables_page {
+    gap: 24px;
+  }
+}
